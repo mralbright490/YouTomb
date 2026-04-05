@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YouTomb - Broadcast Your Soul</title>
+    <style>
+        body { background-color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; font-size: 11px; margin: 0; padding: 0; }
+        #header { background-color: #EEEEEE; border-bottom: 1px solid #CCCCCC; padding: 10px; width: 100%; height: 60px; }
+        /* The Logo Link */
+        .logo { background-color: #CC0000; color: #FFFFFF; font-size: 28px; font-weight: bold; padding: 5px 10px; text-decoration: none; border-radius: 5px; font-family: "Arial Black", Gadget, sans-serif; box-shadow: 2px 2px 0px #800; display: inline-block; }
+        
+        #page-container { width: 960px; margin: 20px auto; display: flex; }
+        #left-col { width: 640px; padding-right: 20px; }
+        #right-col { width: 300px; }
+
+        .video-main { width: 640px; height: 480px; background: #000; position: relative; border: 1px solid #333; display: flex; align-items: center; justify-content: center; }
+        .buffer-wheel { color: #555; font-family: "Courier New", Courier, monospace; font-size: 14px; animation: flash 0.8s infinite; }
+        @keyframes flash { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
+        
+        .video-info { margin-top: 15px; border-bottom: 1px solid #CCC; padding-bottom: 10px; background: #F3F3F3; padding: 10px; border-radius: 4px; }
+        .v-title-big { font-size: 19px; font-weight: bold; color: #000; margin-bottom: 5px; }
+        .v-stats { font-size: 12px; color: #333; }
+
+        #comment-section { margin-top: 25px; border: 1px solid #EEE; padding: 10px; }
+        .comment-header { font-weight: bold; border-bottom: 2px solid #666; padding-bottom: 5px; margin-bottom: 10px; font-size: 14px; color: #444; }
+        .c-box { border-bottom: 1px solid #DDD; padding: 12px 0; display: flex; }
+        .c-user-img { width: 42px; height: 42px; background: #999; flex-shrink: 0; border: 1px solid #666; }
+        .c-content { margin-left: 12px; width: 100%; }
+        .c-user { font-weight: bold; color: #0033CC; text-decoration: underline; font-size: 12px; }
+        .c-text { margin-top: 5px; line-height: 1.4; color: #000; font-size: 12px; word-wrap: break-word; }
+        .vessel-msg { color: #800000 !important; font-family: "Times New Roman", serif; font-style: italic; font-weight: bold; background: #FFF0F0; }
+
+        .sidebar-ad { border: 1px solid #CCC; background: #FFFFE1; padding: 10px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+<div id="header">
+    <table width="100%" border="0">
+        <tr>
+            <td width="200"><a href="youtomb_front.html" class="logo">YouTomb</a></td>
+            <td><input type="text" style="width: 300px; padding: 4px;" value="how to delete system32"> <input type="button" value="Search" onclick="location.href='youtomb_front.html'"></td>
+            <td align="right" style="font-size: 11px;"><b>Sign Up</b> | My Account | Help</td>
+        </tr>
+    </table>
+</div>
+
+<div id="page-container">
+    <div id="left-col">
+        <div class="video-main" id="player">
+            <div class="buffer-wheel">LOADING... 99%</div>
+            <div style="position:absolute; bottom:10px; left:10px; font-family:Arial; font-size:10px; color:#666;">00:00 / --:--</div>
+        </div>
+
+        <div class="video-info" id="vInfo"></div>
+
+        <div id="comment-section">
+            <div class="comment-header">Comments (<span id="cCount"></span>)</div>
+            <div id="commentGrid"></div>
+        </div>
+    </div>
+
+    <div id="right-col">
+        <div class="sidebar-ad">
+            <b style="color:#000;">SPONSORED:</b>
+            <p style="font-size: 12px;"><b>GET THE RAZR V3 FOR $0!</b><br>Limited time offer. Click here to claim your free Motorola.</p>
+        </div>
+        
+        <p><b>Related Videos</b></p>
+        <div style="font-size:12px; color:#0033CC; line-height: 1.8;">
+            <u>Evolution of Dance (Funny!)</u><br>
+            <u>AMV - Linkin Park - Naruto vs Sasuke</u><br>
+            <u>Mirror_Test_09.avi</u><br>
+            <u>Sleeper_Unit_Final_Build.wmv</u>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* --------------------------------------------------
+       WATCH PAGE CONTROL PANEL
+    -------------------------------------------------- */
+    var vidTitle = "WATCH_ME_FIRST.avi"; 
+    var vidUser  = "SYSTEM";
+    var vidViews = "1";
+    var vidDate  = "Oct 28, 2004"; 
+    /* -------------------------------------------------- */
+
+    document.getElementById('vInfo').innerHTML = 
+        '<div class="v-title-big">' + vidTitle + '</div>' +
+        '<div class="v-stats">Added: <b>' + vidDate + '</b> | From: <b>' + vidUser + '</b> | Views: ' + vidViews + '</div>';
+
+    var users = ["SkaterBoi88", "NarutoFan06", "L33t_Hacker", "Halo2Master", "GunitFan", "The_Watcher", "Vessel_04", "Admin", "User991"];
+    var toxicComments = [
+        "FIRST!!!1! SUCK IT LOSERS",
+        "fake and gay. i can see the strings. u suck.",
+        "omg stop arguing in the comments u guys are so immature",
+        "STFU NOOB go back to myspace we dont want u here",
+        "anyone have the song name? is it darude sandstorm??",
+        "i hope u die in a fire lol. u look like a nerd.",
+        "hey check out my channel i do runescape pking videos",
+        "who is still watching this in 2005?? XD",
+        "UR ALL GOING TO DIE. THE TRANSFER IS COMING. STAY STILL.",
+        "wtf was that at 0:08?? did anyone else see that??",
+        "this video gave my computer a virus thx a lot jackass"
+    ];
+
+    var commentGrid = document.getElementById('commentGrid');
+    var commentHTML = "";
+    var totalComments = Math.floor(Math.random() * 900) + 200;
+    document.getElementById('cCount').innerHTML = totalComments;
+
+    for (var i = 0; i < 12; i++) {
+        var randomUser = users[Math.floor(Math.random() * users.length)];
+        var randomMsg = toxicComments[Math.floor(Math.random() * toxicComments.length)];
+        var isCreepy = (randomMsg.indexOf("DIE") > -1 || randomMsg.indexOf("TRANSFER") > -1);
+
+        commentHTML += '<div class="c-box">' +
+            '<div class="c-user-img"></div>' +
+            '<div class="c-content">' +
+                '<span class="c-user">' + randomUser + '</span>' +
+                '<p class="c-text ' + (isCreepy ? 'vessel-msg' : '') + '">' + randomMsg + '</p>' +
+            '</div>' +
+        '</div>';
+    }
+    commentGrid.innerHTML = commentHTML;
+</script>
+
+</body>
+</html>

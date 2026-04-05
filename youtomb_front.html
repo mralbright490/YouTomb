@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YouTomb - Broadcast Your Soul</title>
+    <style>
+        body { background-color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; font-size: 11px; margin: 0; padding: 0; overflow-y: scroll; }
+        
+        /* Header Fixation */
+        #header { background-color: #EEEEEE; border-bottom: 1px solid #CCCCCC; padding: 10px; width: 100%; position: fixed; top: 0; z-index: 1000; height: 60px; }
+        .logo { background-color: #CC0000; color: #FFFFFF; font-size: 28px; font-weight: bold; padding: 5px 10px; text-decoration: none; border-radius: 5px; font-family: "Arial Black", Gadget, sans-serif; box-shadow: 2px 2px 0px #800; display: inline-block; }
+        
+        /* Layout */
+        #page-container { width: 1000px; margin: 90px auto 20px auto; display: flex; }
+        #video-column { width: 750px; padding-right: 15px; }
+        #sidebar { width: 230px; border-left: 1px solid #EEE; padding-left: 15px; }
+
+        .section-bar { background-color: #E5ECF9; border-top: 1px solid #3366CC; padding: 5px; font-weight: bold; font-size: 13px; margin-bottom: 15px; clear: both; }
+        
+        /* 4-Column Grid Styling */
+        .grid-container { width: 100%; display: block; overflow: hidden; }
+        .v-card { float: left; width: 170px; margin: 0 15px 25px 0; height: 180px; vertical-align: top; cursor: pointer; }
+        
+        .thumb-box { width: 170px; height: 128px; border: 1px solid #999; position: relative; background: #000; overflow: hidden; }
+        .thumb-box img { width: 100%; height: 100%; border: 0; }
+        .runtime { position: absolute; bottom: 2px; right: 2px; background: #000; color: #FFF; font-size: 9px; padding: 1px 3px; opacity: 0.8; font-weight: bold; }
+        
+        .v-title { color: #0033CC; font-weight: bold; font-size: 12px; text-decoration: underline; display: block; margin-top: 6px; line-height: 1.2; height: 28px; overflow: hidden; }
+        .v-meta { color: #666; font-size: 11px; margin-top: 4px; }
+        
+        /* The "Chosen" Video Special Styling */
+        .v-vessel { color: #800000 !important; font-family: "Times New Roman", serif; font-style: italic; text-shadow: 0px 0px 1px #F00; }
+
+        /* Sidebar Elements */
+        .ad-box { border: 1px solid #DDD; background-color: #F9F9F9; padding: 10px; margin-bottom: 20px; font-size: 11px; }
+        .ad-head { font-weight: bold; color: #CC0000; margin-bottom: 5px; display: block; }
+    </style>
+</head>
+<body>
+
+<div id="header">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+            <td width="200"><a href="youtomb_front.html" class="logo">YouTomb</a></td>
+            <td>
+                <input type="text" id="searchInput" style="width: 350px; padding: 3px;" value="vessel connectivity test 2004">
+                <input type="button" value="Search" onclick="location.reload();">
+            </td>
+            <td align="right" style="font-size: 12px; color: #0033CC;"><b>Sign Up</b> | My Account | Help</td>
+        </tr>
+    </table>
+</div>
+
+<div id="page-container">
+    <div id="video-column">
+        <div class="section-bar">Recommended for You</div>
+        <div class="grid-container" id="videoGrid">
+            </div>
+    </div>
+
+    <div id="sidebar">
+        <div class="ad-box">
+            <span class="ad-head">Sponsored Link</span>
+            <div style="background-color: #800000; color: #FFF; padding: 10px; font-weight: bold; text-align: center;">SKIN TOO TIGHT?</div>
+            <p>Try <b>Bio-Lotion (v.04)</b>. Guaranteed to help you slip out of your current shell. <u>Download now.</u></p>
+        </div>
+
+        <div class="ad-box" style="background-color: #FFFDE0; border: 1px solid #E6DB55;">
+            <span class="ad-head" style="color: #000;">System Alert</span>
+            <p>You have <b>(1)</b> soul transfer pending. Please confirm your <b>Vessel</b> account before the dial-up disconnects.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* --------------------------------------------------
+       EPISODE CONTROL PANEL (EDIT THIS SECTION ONLY)
+    -------------------------------------------------- */
+    var epTitle   = "WATCH_ME_FIRST.avi"; // The Title of your feature video
+    var epThumbID = "666";               // Picsum ID for the thumbnail
+    var epUser    = "SYSTEM";            // The Uploader name
+    var epViews   = "1";                 // View count
+    var epTime    = "0:13";              // Video length
+    /* -------------------------------------------------- */
+
+    var titles = ["Living_Room_POV.wmv", "Static_Sleep_Aid.mp4", "Transfer_Protocol_v4.exe", "Basement_Floorplan.jpg", "Unfinished_Lure_Idea", "Blue_Screen_Loop", "Mirror_Test_09.avi", "Don't_Open_The_Door", "Backyard_Night_Cam", "Why_Is_It_Dark?", "Sleeper_Unit_Setup", "The_Inner_Skin", "Dial_Up_Screams", "0 Members Online", "RE: Vessel_Update", "The_Last_Logoff", "Ghost_in_the_Shell.txt", "Are_You_Listening?", "Mom_And_Dad_Yelling.wav", "Parma_Night_Drive"];
+    var users = ["User_01", "Dreamer", "THE_GUEST", "Admin", "Skater99", "Vessel_04", "Watcher", "System"];
+
+    var grid = document.getElementById('videoGrid');
+    var finalHTML = "";
+
+    for (var i = 0; i < 24; i++) {
+        // Slot 7 (index 6) is the featured video
+        var isTarget = (i === 6); 
+        
+        var vLink  = isTarget ? "watch.html" : "404.html";
+        var vTitle = isTarget ? epTitle      : titles[Math.floor(Math.random() * titles.length)];
+        var vUser  = isTarget ? epUser       : users[Math.floor(Math.random() * users.length)];
+        var vImg   = isTarget ? epThumbID    : Math.floor(Math.random() * 1000);
+        var vViews = isTarget ? epViews      : Math.floor(Math.random() * 80000).toLocaleString();
+        var vClock = isTarget ? epTime       : "4:20";
+
+        finalHTML += '<div class="v-card" onclick="window.location.href=\'' + vLink + '\'">' +
+            '<div class="thumb-box">' +
+            '<img src="https://picsum.photos/id/' + vImg + '/170/128" style="' + (isTarget ? 'filter: saturate(3) contrast(1.5) sepia(0.5);' : '') + '">' +
+            '<span class="runtime">' + vClock + '</span>' +
+            '</div>' +
+            '<a class="v-title ' + (isTarget ? 'v-vessel' : '') + '">' + vTitle + '</a>' +
+            '<div class="v-meta">Views: ' + vViews + '<br>' + vUser + '</div>' +
+            '</div>';
+    }
+    grid.innerHTML = finalHTML;
+</script>
+
+</body>
+</html>
